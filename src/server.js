@@ -10,16 +10,13 @@ const fastify = Fastify({
 })
 
 
-// teste
-
-await fastify.register( usersRoutes, { prefix: '/users' } )
-await fastify.register( authRoutes )
-
-
 await fastify.register( cors,  { 
   methods: '*',
   origin: '*'
  } )
+
+await fastify.register( usersRoutes, { prefix: '/users' } )
+await fastify.register( authRoutes )
 
 
 fastify.get("/", async () => {

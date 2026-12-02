@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Painel para gerenciar usuários da API."
+    />
+    <title>Usuários | Jynx</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Jynx, página inicial">
+          <span class="brand-mark" aria-hidden="true">J</span>
+          <span>jynx<span class="brand-light">.api</span></span>
+        </a>
+        <div class="topbar-actions">
+          <span id="account-label" class="connection" hidden></span>
+          <button id="logout-button" class="logout-button" type="button" hidden>Sair</button>
+        </div>
+      </header>
+
+      <section id="auth-screen" class="auth-screen">
+        <div class="auth-copy">
+          <p class="eyebrow">BEM-VINDO À JYNX</p>
+          <h1>Seus usuários,<br /><span>em boas mãos.</span></h1>
+          <p class="intro-copy">
+            Entre ou crie sua conta para acessar o painel de gerenciamento.
+          </p>
+        </div>
+
+        <article class="card auth-card">
+          <div class="auth-card-heading">
+            <p class="eyebrow">SUA CONTA</p>
+            <h2 id="auth-title">Entrar na sua conta</h2>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
+            <button
+              class="auth-tab active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="login-form"
+              data-auth-mode="login"
+            >
+              Entrar
+            </button>
+            <button
+              class="auth-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="signup-form"
+              data-auth-mode="signup"
+            >
+              Criar conta
+            </button>
+          </div>
+
+          <div id="auth-notice" class="notice auth-notice" role="status" aria-live="polite" hidden></div>
+
+          <form id="login-form" class="auth-form">
+            <label for="login-email">E-mail</label>
+            <input id="login-email" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required />
+
+            <label for="login-password">Senha</label>
+            <input id="login-password" name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required />
+
+            <button id="login-submit" class="button button-primary auth-submit" type="submit">
+              Entrar <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <form id="signup-form" class="auth-form" hidden>
+            <label for="signup-name">Nome</label>
+            <input id="signup-name" name="name" type="text" placeholder="Ex.: Ana Souza" autocomplete="name" required />
+
+            <div class="field-row">
+              <div>
+                <label for="signup-age">Idade</label>
+                <input id="signup-age" name="age" type="number" min="1" max="120" placeholder="Ex.: 28" required />
+              </div>
+              <div>
+                <label for="signup-email">E-mail</label>
+                <input id="signup-email" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required />
+              </div>
+            </div>
+
+            <label for="signup-password">Senha</label>
+            <input id="signup-password" name="password" type="password" placeholder="Crie uma senha" autocomplete="new-password" required />
+            <p class="field-hint">Após o cadastro, você entrará automaticamente no painel.</p>
+
+            <button id="signup-submit" class="button button-primary auth-submit" type="submit">
+              Criar conta <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </article>
+      </section>
+
+      <section id="dashboard-screen" hidden>
+        <section class="intro">
+          <p class="eyebrow">GERENCIAMENTO</p>
+          <h1>Seus usuários,<br /><span>em um só lugar.</span></h1>
+          <p class="intro-copy">
+            Cadastre, consulte e atualize os usuários conectados à sua API.
+          </p>
+        </section>
+
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="workspace" aria-label="Gerenciamento de usuários">
+          <article class="card form-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">FORMULÁRIO</p>
+                <h2 id="form-title">Novo usuário</h2>
+              </div>
+              <span class="heading-icon" aria-hidden="true">+</span>
+            </div>
+
+            <form id="user-form">
+              <label for="name">Nome</label>
+              <input id="name" name="name" type="text" placeholder="Ex.: Ana Souza" autocomplete="name" required />
+
+              <div class="field-row">
+                <div>
+                  <label for="age">Idade</label>
+                  <input id="age" name="age" type="number" min="1" max="120" placeholder="Ex.: 28" required />
+                </div>
+                <div>
+                  <label for="email">E-mail</label>
+                  <input id="email" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required />
+                </div>
+              </div>
+
+              <label for="password">Senha</label>
+              <input id="password" name="password" type="password" placeholder="Digite a senha" autocomplete="new-password" required />
+              <p class="field-hint">Para editar, informe a senha novamente. Ela não é exibida na listagem.</p>
+
+              <div class="form-actions">
+                <button id="submit-button" class="button button-primary" type="submit">
+                  Cadastrar usuário <span aria-hidden="true">→</span>
+                </button>
+                <button id="cancel-edit" class="button button-secondary" type="button" hidden>
+                  Cancelar edição
+                </button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card list-card">
+            <div class="card-heading list-heading">
+              <div>
+                <p class="eyebrow">BASE DE DADOS</p>
+                <h2>Usuários cadastrados</h2>
+              </div>
+              <button id="refresh-button" class="refresh-button" type="button" aria-label="Atualizar lista" title="Atualizar lista">
+                ↻
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Usuário</th>
+                    <th scope="col">Idade</th>
+                    <th scope="col">E-mail</th>
+                    <th scope="col"><span class="visually-hidden">Ações</span></th>
+                  </tr>
+                </thead>
+                <tbody id="users-list">
+                  <tr>
+                    <td class="empty-state" colspan="5">A lista será carregada após o login.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-footnote">As senhas são protegidas e não aparecem nesta tela.</p>
+          </article>
+        </section>
+      </section>
+
+      <footer>
+        <span>Jynx API</span>
+        <span>Gerenciamento de usuários</span>
+      </footer>
+    </main>
+  </body>
+</html>
